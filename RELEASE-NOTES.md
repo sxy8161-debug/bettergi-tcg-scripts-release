@@ -6,6 +6,8 @@
 
 当前版本 **2.1.4**。在启动配置中选择牌手，每次运行处理一局。
 
+[查看六套牌手源码](https://github.com/sxy8161-debug/bettergi-tcg-scripts/tree/main/src)
+
 ## 牌手特色、牌表与分享码
 
 | 牌手 | 特色 | 牌表 | 分享码 | 攻略与来源 |

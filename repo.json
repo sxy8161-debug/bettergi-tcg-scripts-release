@@ -1,5 +1,5 @@
 {
-  "time": "20261202111900",
+  "time": "20261202165824",
   "url": "https://github.com/sxy8161-debug/bettergi-tcg-scripts-release/archive/refs/heads/release.zip",
   "file": "repo.json",
   "indexes": [
@@ -23,7 +23,7 @@
             "PVE",
             "2.1.4"
           ],
-          "lastUpdated": "2026-12-02 11:19:00"
+          "lastUpdated": "2026-12-02 16:58:24"
         }
       ]
     }
