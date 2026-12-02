@@ -75,7 +75,7 @@ H/CivxYTFGEBNkQNFKBA8oYPCCBg9I4PCEHgCJcQCYFxOzATE7IBBzMgFXFx1FcdC8AA
 ### 月绽放
 
 ```text
-JUBC+WwQJGGQBn0YB6HQipcdG7GR27khIeLSHkMjDoKwOOskJHJSR0UlD+IgXvQRDyAA
+JECS+WwQJWFABn0YB6HQipcdG7GR27khIeLSHkMjDoKwOOskJHJSR0UlD+IgXvQRDyAA
 ```
 
 <a id="share-mozailu"></a>
@@ -362,7 +362,7 @@ BetterGI 日志中的 **`[启动摘要]`** 用来核对本次配置；结束或�
 
 作者：**巨鲸也是咸鱼 / sxy8161-debug**。脚本代码采用 **GPL-3.0**，完整许可全文附在文末。七圣召唤角色、卡牌名称、规则和游戏画面版权属于米哈游及各自权利人，本项目为非官方作品。
 
-- 各牌组的攻略来源分别列在对应章节；牌表及基础方向参考爱打牌的派大星／就是艺术派大星，保留原始牌组分享码。
+- 各牌组的攻略来源分别列在对应章节。牌表及基础方向参考爱打牌的派大星／就是艺术派大星，月绽放分享码按脚本所需站位排列。
 - 部分交互参考官方脚本仓库的 `repo/tcg/刻晴雷神甘雨.txt`、[DSTCG（牌圣）](https://github.com/babalae/bettergi-scripts-list/tree/main/repo/js/DSTCG)，原作者 **提瓦特钓鱼玳师 / Hijiwos**。骰子、手牌数量、角色状态、充能和行动标记的部分素材来自 DSTCG，参考提交 `500f2a6ec564bc5f008594fb68cb8c1ae51eb58c`。
 - 按钮、限制状态与 Native 骰子素材来自 [BetterGI 0.66.0](https://github.com/babalae/better-genshin-impact) 的 `GameTask/AutoGeniusInvokation/Assets/1920x1080`。其他手牌图块、边缘与状态补充模板来自原生游戏画面，部分为本项目牌手间复用。
 - 爱林水召唤物界面参考米游社作者 **桐岛同学想要坏心眼**的[牌组演示](https://www.miyoushe.com/ys/article/71277963)。
