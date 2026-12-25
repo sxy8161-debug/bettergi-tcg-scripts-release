@@ -4,7 +4,7 @@
 
 六套七圣召唤PVE牌组，自动完成换牌、选人、重投、出牌、元素调和、技能、角色接力和回合推进。
 
-当前版本 **2.1.5**。导入牌组后，在启动配置中选择对应牌手。脚本每次处理一局，结束后由你手动进入下一局。
+当前版本 **2.1.6**。导入牌组后，在启动配置中选择对应牌手。脚本每次处理一局，结束后由你手动进入下一局。
 
 [下载最新版](https://github.com/sxy8161-debug/bettergi-tcg-scripts-release/releases/latest) · [查看牌手源码](https://github.com/sxy8161-debug/bettergi-tcg-scripts/tree/main/src)
 

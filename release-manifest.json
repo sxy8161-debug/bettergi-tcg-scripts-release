@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "sxy8161-debug/bettergi-tcg-scripts",
-  "sourceCommit": "8028577e986b64ab4a6a60d7fbf6be90f986e777",
-  "sourceDate": "2026-12-25T11:14:13+08:00",
-  "sharedVersion": "2.1.5",
+  "sourceCommit": "730712a36e35394149a618188cace50307fb99a5",
+  "sourceDate": "2026-12-25T15:03:16+08:00",
+  "sharedVersion": "2.1.6",
   "playerVersions": {
-    "suite": "2.1.5"
+    "suite": "2.1.6"
   },
   "files": {
     "repo/js/TCGPlayerSuite/hand-bank.json": "2d2782f852ce38abae411d502c634119557e6728e0786d6d51616341a21d0335",
     "repo/js/TCGPlayerSuite/opening-bank.json": "e7de6131a8815410e9235055aeace67be664118660dc512f37b72fcbf150fc91",
-    "repo/js/TCGPlayerSuite/manifest.json": "90214c7a7ab96fe5f5e989717303fd5daf858fdc2aea563e0bcbdece65db34f0",
+    "repo/js/TCGPlayerSuite/manifest.json": "5d3e472a99bb722741d5b3a02c5b81f2526314a0867b8e173e580c343e8c11a4",
     "repo/js/TCGPlayerSuite/settings.json": "8a0f59e5dd054196247ee47b29ecd5508400c101b309c3c98c64d176d050e913",
-    "repo/js/TCGPlayerSuite/main.js": "a279fe923f31a76ea48d6377d4cd8d4783232dc68a8a50d271ede2136e00bf43",
-    "repo/js/TCGPlayerSuite/README.md": "f66afe59bb50bea001fbaa155f8ecf93506b3160e7ef3e9400d785485c02532c",
+    "repo/js/TCGPlayerSuite/main.js": "3a0ef72e426284f803f0ac1f920c2cede4a8b8542e9b7d9f7f9cfef5720426ca",
+    "repo/js/TCGPlayerSuite/README.md": "6c8ce707b45250f8f2d0a8fc930e4830264a65305d4ae5a4228ba73b5c104d69",
     "repo/js/TCGPlayerSuite/assets/card-atlas/hand.png": "392a561587b7d6124867ec05e54e1afbd19198a9c3729dd2a30bd33643ea6124",
     "repo/js/TCGPlayerSuite/assets/card-atlas/expanded.png": "9caf94f38cb00e6713956202f0fc9439780433edfaaf1cd49a00da51c80b8393",
     "repo/js/TCGPlayerSuite/assets/card-atlas/ui.png": "2931fa47c3208602337061b070beafa0455ccec3781fba3b9a2e85b24ceca848",
-    "repo.json": "d607e82e3b98310fd6bfa36ccf900f95fcfdb207df637c9487f4f49981ef7ff0",
-    "repo.json.gz": "7169fe8f9345f2d2f1c4731a1e58d8dc16942450ef2e069828085969a7ea642f",
-    "README.md": "f66afe59bb50bea001fbaa155f8ecf93506b3160e7ef3e9400d785485c02532c",
-    "RELEASE-NOTES.md": "0a43ba6cf98b8606a33088118a11375ab779d678361831b6144537eee7f1df94",
+    "repo.json": "12bb0fe6da8504435ac8f5407ff5c3f0d4b1eac0e8ac042f387aa73cdd4af785",
+    "repo.json.gz": "fc7ede7d6641ad09f527a9f7b40d9a3a0c1bbc592f6edde6c5760debbb36e1d1",
+    "README.md": "6c8ce707b45250f8f2d0a8fc930e4830264a65305d4ae5a4228ba73b5c104d69",
+    "RELEASE-NOTES.md": "614c00588c0d318e2d8a5fce4f4756183cf5c72bde983dd59c9473cddc8a599a",
     "LICENSE-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   }
 }

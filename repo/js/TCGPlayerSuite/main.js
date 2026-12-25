@@ -815,8 +815,8 @@ function actionRefused(s, m, action) {
     actionRerollGoal,rerollCounter,enemyCount,gamblerRemaining,skillElement,dendroReaction,sproutAvailable,activeKeqingInfusion,damageAgainst };
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="raiden";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -2554,8 +2554,8 @@ function actionRefused(s, m, action) {
   };
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="iansan";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -4384,6 +4384,7 @@ const projectionBudget = (() => {
   };
 })();
   const {roster:team,cards,techniques}=root.TCGMoonCatalog;
+  const enhancedThreshold=4;
   const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
   const initialNames=new Set(cards.filter(c=>c.copies>0).map(c=>c.name));
   const countdownFamily=["countdown3","countdown2","countdown1","show"];
@@ -4766,7 +4767,7 @@ function actionRefused(s, m, action) {
       sleepy:0,weaponDiscount:0,supports:[],canopyPoints:[],researchRemaining:0,played:[],
       seedboxRemaining:0,seedboxUsed:false,lensRemaining:0,lensUsed:false,seelieRemaining:0,
       lumenRemaining:0,lumenCards:0,lumenUsed:false,fanUsed:false,fanSwitch:false,foodDrawUsed:false,
-      lunarMinimum:fact(0,"confirmed-action"),kernelLedger:null,enhancedUsed:false,passiveUsed:false,overgrowUsed:false,
+      lunarMinimum:fact(0,"confirmed-action"),kernelLedger:null,enhancedUsed:false,overgrowUsed:false,
       sashimi:[false,false,false],holyBlade:[false,false,false],frost:null,ripple:null,paleHymn:null,domain:null,branch:null,
       adventureMap:null,
       enemyAliveCount:null,lastActive:null,handTop:null,countdownStock:null,axis:"reaction",kernelProduced:fact(0,"unknown")};
@@ -4784,7 +4785,7 @@ function actionRefused(s, m, action) {
     m.round++;m.food=[false,false,false];m.sashimi=[false,false,false];m.uncertainActions=[];m.refusedActions=[];m.probeKeys=[];
     m.skillCosts=null;m.weaponDiscount=0;m.seedboxUsed=false;m.lensUsed=false;
     m.lumenCards=0;m.lumenUsed=false;m.fanUsed=false;m.foodDrawUsed=false;
-    m.enhancedUsed=false;m.passiveUsed=false;m.overgrowUsed=false;m.kernelProduced=fact(0,"confirmed-round");
+    m.enhancedUsed=false;m.overgrowUsed=false;m.kernelProduced=fact(0,"confirmed-round");
     if(m.frost||m.ripple){
       if(m.paleHymn)m.paleHymn.value=null;
       if(m.domain)m.domain.value=null;
@@ -4808,9 +4809,9 @@ function actionRefused(s, m, action) {
       base=skill==="T"?techniques[m.techniques[who]?.id]?.damage||0:kernel?4:
         skill==="Q"?(name==="奈芙尔"?4+Math.min(2,seeds(s).length):name==="哥伦比娅"?3:0):1;
     const state=target?JSON.parse(JSON.stringify(target)):null,events=[],queue=[],
-      columbina=role("哥伦比娅"),normal=skill==="NA"||kernel;
+      normal=skill==="NA"||kernel;
     let direct=0,lunarReactions=0,paleUsed=0,domainUsed=0,
-      passive=m.passiveUsed,overgrow=m.overgrowUsed,enhancedReady=false,
+      overgrow=m.overgrowUsed,enhancedReady=false,
       hymn=known(m.paleHymn?.value)?m.paleHymn.value:0,
       domain=name==="哥伦比娅"&&skill==="Q"?3:known(m.domain?.value)?m.domain.value:0,
       unknownReaction=!!state&&state.auraKnown!==true&&element!=="Physical",replacementRequired=false,
@@ -4838,12 +4839,7 @@ function actionRefused(s, m, action) {
           if(r.consumed)state.aura=state.aura.filter(a=>a!==r.consumed);
           else if(state.auraKnown&&!["Physical","Anemo","Geo"].includes(hit.element))state.aura=[...new Set([...state.aura,hit.element])];
         }
-        if(r.lunar){
-          lunarReactions++;
-          if(passive===false&&alive(s.characters[columbina])){
-            passive=true;queue.push({base:1,element:r.name==="lunar-bloom"?"Dendro":"Electro",owner:columbina,normal:false,source:"passive"});
-          }
-        }
+        if(r.lunar)lunarReactions++;
         if(r.name&&m.supports.includes("overgrow")&&overgrow===false){
           overgrow=true;queue.push({base:1,element:"Hydro",owner:null,normal:false,source:"overgrow"});
         }
@@ -4852,7 +4848,7 @@ function actionRefused(s, m, action) {
     };
     drain();
     enhancedReady=name==="哥伦比娅"&&skill==="NA"&&m.enhancedUsed===false&&state?.hp>0&&
-      m.lunarMinimum.value+lunarReactions>=3&&s.hand.some(hasReduction);
+      m.lunarMinimum.value+lunarReactions>=enhancedThreshold&&s.hand.some(hasReduction);
     if(enhancedReady){queue.push({base:1,element:"Dendro",owner:who,normal:true,source:"enhanced"});drain();}
     // Ordinary NA is charged when the pre-action dice count is even. A kernel
     // invokes a hidden skill after card payment; do not assume that parity here.
@@ -4862,7 +4858,7 @@ function actionRefused(s, m, action) {
     const first=events[0],reacts=unknownReaction&&!lunarReactions?null:lunarReactions>0,
       guaranteedDirect=target?.defenseKnown===true&&!unknownReaction?direct:null;
     return {direct,guaranteedDirect,element,target,targetAfter:state,reacts,enhancedReady,events,lunarReactions,paleUsed,domainUsed,
-      passiveUsed:passive,overgrowUsed:overgrow,unknownReaction,handReactionUnknown,replacementRequired,
+      overgrowUsed:overgrow,unknownReaction,handReactionUnknown,replacementRequired,
       firstReaction:first?.reaction||null};
   }
   function cardTriggers(h,m) {
@@ -5065,9 +5061,8 @@ function actionRefused(s, m, action) {
   function commitCombatEffects(m,hit,b,s,who,skill) {
     const observed=damaged(b,s);
     if(observed)m.lunarMinimum.value+=hit.lunarReactions;
-    m.passiveUsed=hit.passiveUsed;m.overgrowUsed=hit.overgrowUsed;
+    m.overgrowUsed=hit.overgrowUsed;
     if(hit.unknownReaction){
-      if(m.passiveUsed===false)m.passiveUsed=null;
       if(m.supports.includes("overgrow")&&m.overgrowUsed===false)m.overgrowUsed=null;
       if(m.paleHymn)m.paleHymn.value=null;
       if(m.domain)m.domain.value=null;
@@ -5075,7 +5070,7 @@ function actionRefused(s, m, action) {
     for(const [key,used]of [["paleHymn",hit.paleUsed],["domain",hit.domainUsed]])
       if(known(m[key]?.value))m[key].value=Math.max(0,m[key].value-used);
     if(team[who].name==="哥伦比娅"&&skill==="NA"){
-      // A lower bound below three cannot prove the native passive was locked.
+      // The confirmed reaction count is only a lower bound.
       // An available reduced card may already have been returned by this NA.
       m.enhancedUsed=hit.enhancedReady?true:m.enhancedUsed===false&&b.hand.some(h=>
         h.attachments?.source!=="native"||hasReduction(h))?null:m.enhancedUsed;
@@ -5282,7 +5277,7 @@ function actionRefused(s, m, action) {
         randomDice>0?"random-refund":
         triggers&&(m.canopyPoints.length||m.researchRemaining!==0)&&(!triggers.known||triggers.total>0)?"random-refund":null};
   }
-  root.TCG={projectionBudget,team,cards,techniques,byId,initialNames,norm,identify,observedCard,handCardKnown,characterName,role,
+  root.TCG={projectionBudget,enhancedThreshold,team,cards,techniques,byId,initialNames,norm,identify,observedCard,handCardKnown,characterName,role,
     diceOrder,total,size,known,alive,enemyCount,bag,indexedHand,reconcileHand,actionRefused,blockAction,
     skillQuote,skillProbeAttempted,recordSkillCost,clearSkillCosts,refreshSkillCosts,drawConsumptionProven,
     drawPayment:(s,a,m)=>byId[a.id]?.type==="draw"&&(cardTriggers(s.hand[a.index],m).total===0||countdownFamily.includes(a.id))?cardInputCost(s,a,m):null,
@@ -5299,8 +5294,8 @@ function actionRefused(s, m, action) {
       "heal-dice":["请选择一个角色","对所选角色生效"],heal:["请选择一个角色","对所选角色生效"]}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="moonbloom";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -5373,7 +5368,7 @@ globalThis.TCG.deckLabel="赚骰爆发";
   function positionValue(s,m) {
     const energy=s.characters.reduce((n,c)=>n+(T.alive(c)?c.energy*5:0),0);
     return energy+(m.frost?m.frost.value.uses*(m.frost.value.damage||1)*10:0)+
-      (m.ripple?m.ripple.value*9:0)+Math.min(3,m.lunarMinimum.value)*4;
+      (m.ripple?m.ripple.value*9:0)+Math.min(T.enhancedThreshold,m.lunarMinimum.value)*4;
   }
   function extendRoute(node,p,a,s,m) {
     const hit=p.hit,damage=hit?Math.min(hit.direct,hit.target?.hp??hit.direct):0,
@@ -6105,7 +6100,7 @@ case "mozailu": {
 (function(root) {
   "use strict";
   const team=[
-    {name:"莫娜",element:"Hydro",maxHp:10,maxEnergy:3,weapon:"catalyst",skills:{NA:"因果点破",E:"水中幻愿",Q:"星命定轨"}},
+    {name:"莫娜",element:"Hydro",maxHp:11,maxEnergy:3,weapon:"catalyst",skills:{NA:"因果点破",E:"水中幻愿",Q:"星命定轨"}},
     {name:"早柚",element:"Anemo",maxHp:10,maxEnergy:2,weapon:"claymore",skills:{NA:"忍刀·终末番",E:"呜呼流·风隐急进",Q:"呜呼流·影貉缭乱"}},
     {name:"迪卢克",element:"Pyro",maxHp:10,maxEnergy:3,weapon:"claymore",skills:{NA:"淬炼之剑",E:"逆焰之刃",Q:"黎明"}}
   ];
@@ -6699,8 +6694,8 @@ function actionRefused(s, m, action) {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(a.id,a.target,m,s):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="mozailu";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -6766,14 +6761,14 @@ globalThis.TCG.deckLabel="扩散清场";
     return order.find(i=>T.alive(s.characters[i])&&!s.characters[i].frozen)??s.active;
   }
   function wolfInvestment(s,m,who) {
-    return (who===carry(s,m)?2.5:1.1)*s.characters[who].hp/10;
+    return (who===carry(s,m)?2.5:1.1)*s.characters[who].hp/T.team[who].maxHp;
   }
   function artifactValue(s,m,who) {
     const id=m.artifactKinds[who];
     if(id==="gilded")return 1;
     if(id==="troupe")return (who!==s.active&&m.round<=2&&(who!==0||m.used[0]===0)?1.2:.1)+(m.troupe[who]||0)*.3;
     if(id==="gambler")return (who===carry(s,m)&&living(s).some(e=>e.hp<=6)?1.2:.05)*
-      Math.min(T.gamblerRemaining(m,who),Math.max(0,living(s).length-1))/3*s.characters[who].hp/10;
+      Math.min(T.gamblerRemaining(m,who),Math.max(0,living(s).length-1))/3*s.characters[who].hp/T.team[who].maxHp;
     return 0;
   }
   function sayuSummonValue(s,m,hit) {
@@ -6794,8 +6789,8 @@ globalThis.TCG.deckLabel="扩散清场";
       after.enemies.forEach(x=>{x.active=x===e;});
       return damageEstimate(after,clean,1,"Q").total;
     })):0;
-    const healing=s.characters.filter(T.alive).reduce((v,c)=>v+
-      Math.min(extra*2,Math.max(0,10-c.hp-m.sayuSummon*2))*.2,0);
+    const healing=s.characters.reduce((v,c,i)=>T.alive(c)?v+
+      Math.min(extra*2,Math.max(0,T.team[i].maxHp-c.hp-m.sayuSummon*2))*.2:v,0);
     return Math.min(damage*extra,candidates.reduce((n,e)=>n+e.hp,0))*.55+healing;
   }
   function projectedPayment(s,cost) {
@@ -7773,8 +7768,8 @@ function actionRefused(s, m, action) {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(a.id,a.target,m):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="ailin";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -9058,8 +9053,8 @@ const projectionBudget = (() => {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(s,a,m):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.5";
-globalThis.TCG.sharedVersion="2.1.5";
+globalThis.TCG.version="2.1.6";
+globalThis.TCG.sharedVersion="2.1.6";
 globalThis.TCG.deckId="consecrated";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {

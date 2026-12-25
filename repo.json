@@ -1,5 +1,5 @@
 {
-  "time": "20261225111413",
+  "time": "20261225150316",
   "url": "https://github.com/sxy8161-debug/bettergi-tcg-scripts-release/archive/refs/heads/release.zip",
   "file": "repo.json",
   "indexes": [
@@ -10,7 +10,7 @@
         {
           "name": "TCGPlayerSuite",
           "type": "directory",
-          "version": "2.1.5",
+          "version": "2.1.6",
           "author": "巨鲸也是咸鱼",
           "authors": [
             {
@@ -21,9 +21,9 @@
           "tags": [
             "七圣召唤",
             "PVE",
-            "2.1.5"
+            "2.1.6"
           ],
-          "lastUpdated": "2026-12-25 11:14:13"
+          "lastUpdated": "2026-12-25 15:03:16"
         }
       ]
     }
