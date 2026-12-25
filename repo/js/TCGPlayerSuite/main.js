@@ -815,8 +815,8 @@ function actionRefused(s, m, action) {
     actionRerollGoal,rerollCounter,enemyCount,gamblerRemaining,skillElement,dendroReaction,sproutAvailable,activeKeqingInfusion,damageAgainst };
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="raiden";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -2554,8 +2554,8 @@ function actionRefused(s, m, action) {
   };
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="iansan";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -5299,8 +5299,8 @@ function actionRefused(s, m, action) {
       "heal-dice":["请选择一个角色","对所选角色生效"],heal:["请选择一个角色","对所选角色生效"]}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="moonbloom";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -6699,8 +6699,8 @@ function actionRefused(s, m, action) {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(a.id,a.target,m,s):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="mozailu";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -7773,8 +7773,8 @@ function actionRefused(s, m, action) {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(a.id,a.target,m):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="ailin";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -9058,8 +9058,8 @@ const projectionBudget = (() => {
     refusalCost:(s,m,a)=>a.type==="skill"?skillCost(a.who,a.skill,m,s):a.type==="card"?cardCost(s,a,m):a.type==="switch"?switchCost(m):{}};
 })(globalThis);
 
-globalThis.TCG.version="2.1.4";
-globalThis.TCG.sharedVersion="2.1.4";
+globalThis.TCG.version="2.1.5";
+globalThis.TCG.sharedVersion="2.1.5";
 globalThis.TCG.deckId="consecrated";
 globalThis.TCG.defaultStrategy="default";
 (function (T) {
@@ -10632,7 +10632,6 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
           wanted: goal?.element || TCG.team[before.active].element,
           transitioned: false,
           previousDice: null,
-          blankReady: false,
           blankSent: false,
         };
       const session = this.tossSession,
@@ -10649,21 +10648,17 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
             if (phase.phase !== "roll") return { phase };
             const text = this.ocr(f, this.roi("bottom", counterROI)),
               remaining = TCG.rerollCounter(text);
-            const blank = remaining === null && TCG.norm(text) === "";
+            const uncounted = remaining === null;
             return {
               phase,
               text,
               remaining,
-              blank,
-              blankHeader: blank
-                ? TCG.norm(this.ocr(f, this.roi("header", [844, 167, 232, 65]))) === "重投骰子" &&
-                  TCG.norm(this.ocr(f, this.roi("header", [700, 230, 520, 50]))) === "请选择要重投的骰子"
-                : false,
+              uncounted,
               buttons: this.matches(f, "core/确定", this.roi("bottom", [500, 900, 920, 150])),
               dice:
                 !session.selection &&
                 (remaining === session.expected ||
-                  (blank && session.sent === 1) ||
+                  (uncounted && session.sent < 2) ||
                   (session.blankSent && session.sent === 2 && remaining === 1))
                   ? this.diceIn(f, true, count, true)
                   : null,
@@ -10719,10 +10714,8 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
         }
         const diceKey = page.dice ? JSON.stringify(page.dice.items) : null;
         const blankOK =
-          page.blank &&
-          page.blankHeader &&
-          session.sent === 1 &&
-          (session.blankReady ||
+          page.uncounted && session.sent < 2 &&
+          (session.sent === 0 || session.selection ||
             session.transitioned ||
             (diceKey !== null && diceKey !== session.previousDice));
         // A counterless page may be either the second selection or an interim
@@ -10749,9 +10742,7 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
           );
           // Persist selection BEFORE any input. A delayed OCR/control cannot
           // cause a second click to toggle the same die back off.
-          session.blankReady = blankOK;
           session.selection = {
-            remaining: page.remaining,
             selected: bad.length,
             diceKey,
             blank: blankOK,
@@ -10765,8 +10756,6 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
           await sleep(250);
           continue;
         }
-        // Fresh same-frame phase, exact counter and unique control after dice
-        // selection. Empty OCR retries read-only; no selection replay.
         const b = page.buttons[0];
         this.clickAt(b.x + b.w / 2, b.y + b.h / 2);
         // 1440 can restore the raised fan on leaving reroll. Let the existing
@@ -10774,12 +10763,11 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
         const actual = this.captureGeometry?.actualSize;
         if (actual?.width === 2560 && [1440,1600].includes(actual.height)) this.handNeedsReset = true;
         session.sent++;
-        session.expected = page.remaining === null ? 0 : page.remaining - 1;
+        session.expected = 2 - session.sent;
         const selected = session.selection.selected;
         session.previousDice = session.selection.diceKey;
-        session.blankSent ||= session.selection.blank;
+        session.blankSent = session.sent === 2 && session.selection.blank;
         session.selection = null;
-        session.blankReady = false;
         session.transitioned = false;
         this.trace("action-reroll-confirmed", {
           remaining: page.remaining,
@@ -12945,13 +12933,16 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
           action.target === before.active || before.characters[action.target].dead !== false)
         throw new Error("切换目标非法");
     }
-    async inputEnd() {
+    async inputEnd(recovery = false) {
       let button;
       const phase = this.phase((f, p) => {
-        if (p.phase === "board" && p.turn === "user")
-          button = this.matches(f, "core/回合结束", this.roi("viewport", [0, 0, 384, 1080]))[0];
+        if (p.phase === "board" && p.turn === "user") {
+          const buttons = this.matches(f, "core/回合结束", this.roi("viewport", [0, 0, 384, 1080]));
+          if (buttons.length === 1) button = buttons[0];
+        }
       });
       if (!button) {
+        if (recovery) return;
         this.autoRisk = true;
         const error = new Error("结束回合入口已变化，重新观察当前页面");
         error.code = phase.phase === "board" && phase.turn === "user"
@@ -12971,8 +12962,6 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
         this.trace("button-clicked", { asset: "回合结束", point });
         await sleep(200);
       }
-      // A submitted click now belongs to confirmPending, including a delayed
-      // handoff or defeat pick. Do not resubmit because the old icon remains.
     }
     async prepareHandInput(expected, priceIndex = null, requireReusableCount = false, deferToTitle = false) {
       // execute already normalized and verified the board; do not blank-click
@@ -13119,6 +13108,8 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
         sampledAt = Date.now();
         const p = this.phase();
         lastPhase = p;
+        if (action.type === "end" && (p.phase !== "board" || p.turn !== "user"))
+          session.endBoardLeft = true;
         if (p.result) return { ...p, confirmed: true };
         if (p.choiceKind === "support-discard") {
           const error = new Error("支援区已满，卡牌尚未完成出牌；停止本局，不自动弃置已有支援或重复出牌");
@@ -13148,10 +13139,22 @@ function panelRegion(layoutKey, panel, rect, observed = false) {
         }
         if (p.turn === "enemy") session.transition = true;
         if (action.type === "end" && TCG.verify(action, before, p)) return { ...p, confirmed: true };
-        // End-turn confirmation is a phase transition, not a hand effect.
-        // While its animation still reports our board, keep the same submitted
-        // session; no full observation, hand invalidation or second click.
-        if (action.type === "end" && p.phase === "board" && p.turn === "user") { await waitForSample(450); continue; }
+        if (action.type === "end" && p.phase === "board" && p.turn === "user") {
+          // The popup expires after 5 s. Reopen once only on an uninterrupted user turn.
+          if (!session.endBoardLeft && sampledAt - session.submittedAt >= 5000) {
+            if (!session.endRetryAt) {
+              this.trace("end-turn-recovery", { elapsedMs: sampledAt - session.submittedAt });
+              await this.inputEnd(true);
+              session.endRetryAt = Date.now();
+            } else if (sampledAt - session.endRetryAt >= 5000 && !session.endNotified) {
+              session.endNotified = true;
+              this.trace("end-turn-manual", { phase: p.phase, turn: p.turn });
+              log.warn("仍是我方行动，请手动点击结束回合，脚本会继续观察。");
+            }
+          }
+          await waitForSample(450);
+          continue;
+        }
         if (p.phase === "pick") {
           if (session.plan?.mode === "unchanged") this.acceptHand(session.plan.hand, "forced-pick-unchanged-action");
           else this.invalidateHand("forced-character-pick-hand-changing-action");
